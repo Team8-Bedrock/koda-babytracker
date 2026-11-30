@@ -154,10 +154,6 @@ router.patch("/family-name", async (req, res) => {
 router.get("/:childId/contacts", checkAccess, async (req, res) => {
     try {
         const contacts = await chatContacts(req);
-        const parent = req.chatUser.role === "parent"
-            ? req.chatUser
-            : await User.findById(req.chatChild.userId, "familyChatName");
-
         const groupLast = await ChatMessage.findOne({ childId: req.chatChild._id, recipientId: null })
             .sort({ createdAt: -1 })
             .populate("senderId", "username role");
@@ -174,7 +170,7 @@ router.get("/:childId/contacts", checkAccess, async (req, res) => {
         res.json({
             role: req.chatUser.role,
             group: {
-                name: parent?.familyChatName || `${req.chatChild.name}'s family`,
+                name: "All Caregivers",
                 memberCount: contacts.length + 1,
                 last: groupLast,
             },
