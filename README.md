@@ -248,9 +248,9 @@ npm test
 
 ## The "Why"
 
-Caring for a newborn is usually a team effort between parents, grandparents, nannies, and babysitters. Most of that coordination happens through scattered texts and memory: *When did she last eat? Did anyone change him? How long was that nap?* Information gets lost between shifts, and when a pediatrician asks about patterns, parents are left guessing.
+Caring for a newborn takes a whole team, from parents and grandparents to nannies and babysitters. Most of that coordination still happens over scattered texts and sleep-deprived memory. Details slip through the cracks between shifts, leaving parents guessing when a pediatrician asks about feeding or sleep patterns.
 
-Koda gives every caregiver one shared, trustworthy record that works even without signal. It turns that record into patterns parents can actually use and bring to the doctor. And it keeps tired, busy caregivers coming back with a little animal friend that grows with their baby.
+Traditional baby trackers only add to the exhaustion. They feel like filling out a spreadsheet on three hours of sleep, and most are built for a single user rather than the entire care circle. We wanted to build something parents would actually enjoy opening: a shared space where the whole care team stays in sync and real answers are always ready when it matters most.
 
 ---
 
