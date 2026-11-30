@@ -1,0 +1,290 @@
+.urgent-alert {
+    position: fixed;
+    top: 94px;
+    left: 0;
+    right: 0;
+    z-index: 2600;
+    display: flex;
+    justify-content: center;
+    padding: 0 14px;
+    pointer-events: none;
+}
+
+.urgent-alert__card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    row-gap: 10px;
+    padding: 14px 16px 14px 14px;
+    box-sizing: border-box;
+    border: 3px solid #5a4635;
+    border-radius: 20px;
+    background: #fff3ea;
+    box-shadow: 4px 4px 0 #5a4635, 0 10px 28px rgba(154, 77, 24, 0.22);
+    color: #4a3a26;
+    font-family: "Nunito", sans-serif;
+    pointer-events: auto;
+    animation: urgentAlertIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.urgent-alert__card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 17px;
+    box-shadow: inset 0 0 0 2px rgba(214, 92, 61, 0.55);
+    pointer-events: none;
+    animation: urgentAlertGlow 1.6s ease-in-out infinite;
+}
+
+.urgent-alert__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid #5a4635;
+    border-radius: 14px;
+    background: #e8775a;
+    color: #fffdf7;
+    animation: urgentAlertRing 1.6s ease-in-out infinite;
+}
+
+.urgent-alert__text {
+    min-width: 0;
+    padding-right: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.urgent-alert__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #b5452a;
+    font-family: "Baloo 2", "Nunito", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.urgent-alert__eyebrow em {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #f8d9c2;
+    color: #9a4d18;
+    font-style: normal;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.urgent-alert__text strong {
+    font-family: "Baloo 2", "Nunito", sans-serif;
+    font-size: 17px;
+    line-height: 1.2;
+}
+
+.urgent-alert__where {
+    font-weight: 600;
+    color: #7a6450;
+}
+
+.urgent-alert__text p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.urgent-alert__meta {
+    margin-top: 2px;
+    color: #8a7560;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.urgent-alert__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #7a6450;
+    cursor: pointer;
+}
+
+.urgent-alert__close:hover {
+    background: rgba(90, 70, 53, 0.1);
+}
+
+.urgent-alert__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+}
+
+.urgent-alert__btn {
+    flex: 1;
+    padding: 8px 14px;
+    border: 2px solid #5a4635;
+    border-radius: 999px;
+    background: #fffdf7;
+    box-shadow: 2px 2px 0 #5a4635;
+    color: #5a4635;
+    font-family: "Baloo 2", "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.urgent-alert__btn--view {
+    background: #e8775a;
+    color: #fffdf7;
+}
+
+.urgent-alert__btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #5a4635;
+}
+
+.urgent-alert__btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 #5a4635;
+}
+
+.urgent-alert__btn:focus-visible,
+.urgent-alert__close:focus-visible {
+    outline: 2px solid #b5452a;
+    outline-offset: 2px;
+}
+
+@keyframes urgentAlertIn {
+    from {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes urgentAlertGlow {
+
+    0%,
+    100% {
+        opacity: 0.35;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes urgentAlertRing {
+
+    0%,
+    60%,
+    100% {
+        transform: rotate(0);
+    }
+
+    10%,
+    30% {
+        transform: rotate(-10deg);
+    }
+
+    20%,
+    40% {
+        transform: rotate(10deg);
+    }
+}
+
+.header-notification-dot--urgent {
+    background: #d65c3d;
+    animation: kodaBadgePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both, urgentDotPulse 1.6s ease-in-out 0.4s infinite;
+}
+
+@keyframes urgentDotPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(214, 92, 61, 0.55);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(214, 92, 61, 0);
+    }
+}
+
+.notification-item--urgent {
+    --n-tint: rgba(232, 119, 90, 0.2);
+    --n-icon-bg: #e8775a;
+    --n-icon: #fffdf7;
+    box-shadow: inset 0 0 0 1.5px rgba(214, 92, 61, 0.6);
+}
+
+.notification-item--urgent .notification-item__text strong {
+    color: #b5452a;
+}
+
+html.koda-night .urgent-alert__card {
+    border-color: #27305a;
+    background: #f3ecff;
+    box-shadow: 4px 4px 0 #27305a, 0 10px 28px rgba(10, 12, 40, 0.45);
+    color: #27305a;
+}
+
+html.koda-night .urgent-alert__icon,
+html.koda-night .urgent-alert__btn {
+    border-color: #27305a;
+}
+
+html.koda-night .urgent-alert__btn {
+    background: #e4e7ff;
+    box-shadow: 2px 2px 0 #27305a;
+    color: #27305a;
+}
+
+html.koda-night .urgent-alert__btn--view {
+    background: #e8775a;
+    color: #fffdf7;
+}
+
+html.koda-night .urgent-alert__where,
+html.koda-night .urgent-alert__meta,
+html.koda-night .urgent-alert__close {
+    color: #5a628f;
+}
+
+html.koda-night .notification-item--urgent .notification-item__text strong {
+    color: #b5452a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .urgent-alert__card,
+    .urgent-alert__card::before,
+    .urgent-alert__icon,
+    .header-notification-dot--urgent {
+        animation: none;
+    }
+}

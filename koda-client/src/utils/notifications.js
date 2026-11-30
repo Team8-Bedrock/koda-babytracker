@@ -138,6 +138,7 @@ export const clearNotifications = () => {
 };
 
 export const notificationKind = (notification) => {
+  if (notification?.notificationType === "urgent-chat") return "urgent";
   if (notification?.notificationType === "caregiver-request") return "caregiver";
   if (notification?.notificationType === "schedule-reminder") return "schedule";
   if (notification?.notificationType === "routine-alert") return "routine";

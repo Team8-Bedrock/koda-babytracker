@@ -42,6 +42,7 @@ import {
 
 import CharacterHead from "./CharacterHead";
 import "../styling/global/layout.css";
+import UrgentAlert from "./UrgentAlert";
 
 const KIND_ICONS = {
   caregiver: UserPlus,
@@ -50,10 +51,19 @@ const KIND_ICONS = {
   offline: CloudOff,
   note: StickyNote,
   routine: TriangleAlert,
+  urgent: TriangleAlert,
   general: Sparkles,
 };
 
 const NOTE_FRESH_MS = 7 * 24 * 60 * 60 * 1000;
+const URGENT_FRESH_MS = 60 * 60 * 1000;
+
+const urgentPreview = (message) => {
+  if (message.kind === "photo") return "sent an urgent photo";
+  if (message.kind === "voice") return "sent an urgent voice message";
+  const body = String(message.text || "").trim();
+  return body.length > 140 ? `${body.slice(0, 140)}…` : body;
+};
 
 const Layout = ({ children }) => {
   const navigate = useNavigate();
@@ -66,6 +76,7 @@ const Layout = ({ children }) => {
   const [switchKey, setSwitchKey] = useState(0);
   const [notifications, setNotifications] = useState(getNotifications);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [urgentAlerts, setUrgentAlerts] = useState([]);
   const [role, setRole] = useState(() => {
     try {
       return sessionStorage.getItem(`koda-role:${getCurrentUserId()}`) || null;
@@ -87,6 +98,12 @@ const Layout = ({ children }) => {
   const isDashboardPage = location.pathname.toLowerCase() === "/parentdashboard";
   const activePath = location.pathname.replace(/\/+$/, "").toLowerCase();
   const selectedAvatar = getAvatarById(selectedChild?.avatar);
+  const activePathRef = useRef(activePath);
+
+  useEffect(() => {
+    activePathRef.current = activePath;
+    if (activePath === "/chat") setUrgentAlerts([]);
+  }, [activePath]);
 
   useEffect(() => {
     const savedChild = getSelectedChildForUser();
@@ -166,10 +183,39 @@ const Layout = ({ children }) => {
             return isIncoming && !seenIds.has(message._id);
           });
 
-        const threads = new Map();
-        incomingMessages.forEach((message) => {
+        const threadKeyOf = (message) => {
           const senderId = String(message.senderId?._id || message.senderId);
-          const threadKey = (message.recipientId || role === "caregiver") ? senderId : "group";
+          return (message.recipientId || role === "caregiver") ? senderId : "group";
+        };
+
+        const threads = new Map();
+        const freshUrgent = [];
+        incomingMessages.forEach((message) => {
+          const threadKey = threadKeyOf(message);
+          if (message.urgent) {
+            const senderName = message.senderId?.username || "someone";
+            const preview = urgentPreview(message);
+            const createdAt = new Date(message.createdAt).getTime() || Date.now();
+            addNotification({
+              id: `urgent:${message._id}`,
+              title: `urgent from ${senderName}`,
+              message: threadKey === "group" ? `in All Caregivers: ${preview}` : preview,
+              path: "/chat",
+              state: { with: threadKey },
+              notificationType: "urgent-chat",
+            });
+            if (Date.now() - createdAt < URGENT_FRESH_MS) {
+              freshUrgent.push({
+                id: String(message._id),
+                senderName,
+                preview,
+                threadKey,
+                isGroup: threadKey === "group",
+                createdAt,
+              });
+            }
+            return;
+          }
           if (!threads.has(threadKey)) threads.set(threadKey, []);
           threads.get(threadKey).push(message);
         });
@@ -179,7 +225,7 @@ const Layout = ({ children }) => {
           const isFamilyBroadcast = threadKey === "group";
           addNotification({
             groupId: `chat:${childId}:${threadKey}`,
-            title: isFamilyBroadcast ? `${senderName} in family chat` : senderName,
+            title: isFamilyBroadcast ? `${senderName} in All Caregivers` : senderName,
             path: "/chat",
             state: { with: threadKey },
             message: `${items.length} new ${items.length === 1 ? "message" : "messages"}`,
@@ -187,6 +233,25 @@ const Layout = ({ children }) => {
           });
         });
         incomingMessages.forEach((message) => seenIds.add(message._id));
+
+        if (freshUrgent.length && activePathRef.current !== "/chat") {
+          setUrgentAlerts((current) => {
+            const known = new Set(current.map((item) => item.id));
+            return [...current, ...freshUrgent.filter((item) => !known.has(item.id))];
+          });
+          if (typeof Notification !== "undefined" && Notification.permission === "granted" && document.hidden) {
+            const latest = freshUrgent[freshUrgent.length - 1];
+            try {
+              new Notification(`Urgent from ${latest.senderName}`, {
+                body: latest.preview,
+                tag: `koda-urgent-${latest.id}`,
+                requireInteraction: true,
+              });
+            } catch (error) {
+              console.error("Could not show system notification:", error);
+            }
+          }
+        }
 
         localStorage.setItem(seenKey, JSON.stringify([...seenIds].slice(-500)));
       } catch (error) {
@@ -420,14 +485,31 @@ const Layout = ({ children }) => {
     }
   };
 
+  const handleUrgentView = (alert) => {
+    setUrgentAlerts([]);
+    removeNotification(`urgent:${alert.id}`);
+    setNotificationsOpen(false);
+    navigate("/chat", { state: { with: alert.threadKey } });
+  };
+
+  const handleUrgentDismiss = (id) => {
+    setUrgentAlerts((current) => current.filter((item) => item.id !== id));
+  };
+
   const handleDismiss = (event, notification) => {
     event.stopPropagation();
     setNotifications((current) => current.filter((item) => item.id !== notification.id));
     dismissNotification(notification);
   };
 
+  const hasUrgent = notifications.some((item) => item.notificationType === "urgent-chat");
+
   const sortedNotifications = [...notifications].sort((a, b) => {
-    const rank = (n) => (n.notificationType === "caregiver-request" ? 0 : 1);
+    const rank = (n) => {
+      if (n.notificationType === "urgent-chat") return 0;
+      if (n.notificationType === "caregiver-request") return 1;
+      return 2;
+    };
     return rank(a) - rank(b) || (b.createdAt || 0) - (a.createdAt || 0);
   });
 
@@ -437,6 +519,12 @@ const Layout = ({ children }) => {
       <ChildSwitchOverlay />
       <TravelOverlay />
       <CaregiverLinkPrompt isCaregiver={isCaregiver} hasChild={Boolean(selectedChild?._id)} />
+      <UrgentAlert
+        alerts={urgentAlerts}
+        onView={handleUrgentView}
+        onDismiss={handleUrgentDismiss}
+        onDismissAll={() => setUrgentAlerts([])}
+      />
       {!selectedChild ? (
         <WelcomeBackdrop />
       ) : isDashboardPage ? (
@@ -550,7 +638,10 @@ const Layout = ({ children }) => {
             className="header-bell-btn"
           />
           {notifications.length > 0 && (
-            <span className="header-notification-dot" aria-hidden="true">
+            <span
+              className={`header-notification-dot ${hasUrgent ? "header-notification-dot--urgent" : ""}`}
+              aria-hidden="true"
+            >
               {notifications.length > 9 ? "9+" : notifications.length}
             </span>
           )}
