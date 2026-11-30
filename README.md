@@ -1,3 +1,4 @@
+![Status](https://img.shields.io/badge/Status-Complete-brightgreen?style=flat-square)
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white)
 ![Node](https://img.shields.io/badge/Node.js-Express_5-339933?style=flat-square&logo=node.js&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=flat-square&logo=mongodb&logoColor=white)
@@ -10,16 +11,26 @@ An offline-first, mobile-friendly app that helps multiple caregivers track and c
 
 Koda is a completed UNT-sponsored capstone project built by **Team Bedrock (Team 8)** from Spring 2025 to Fall 2026.
 
-<p>
-  <img src="images/dashboard_darkmode.PNG" alt="Dashboard in dark mode" width="180">
-  <img src="images/log_activity.PNG" alt="Logging an activity" width="180">
-  <img src="images/analytics.PNG" alt="Analytics page" width="180">
-  <img src="images/chat_room.PNG" alt="Caregiver chat" width="180">
-</p>
+<table>
+  <tr>
+    <td align="center"><img src="images/character_selection.gif" alt="Choosing an animal character" width="180"></td>
+    <td align="center"><img src="images/feeding_passport.gif" alt="Feeding and Passport (mood explanation)" width="180"></td>
+    <td align="center"><img src="images/dark_mode.gif" alt="Dark mode accessibility interface" width="180"></td>
+    <td align="center"><img src="images/analytics.PNG" alt="Analytics page" width="180"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Character Selection</b></td>
+    <td align="center"><b>Feeding &amp; Passport</b><br><sub>mood explanation</sub></td>
+    <td align="center"><b>Dark Mode</b><br><sub>accessibility interface</sub></td>
+    <td align="center"><b>AI Analytics</b></td>
+  </tr>
+</table>
 
 ---
 
 ## Live Demos
+
+> 📱 **Koda is designed for phones.** For the best experience, open the web app on your phone's browser. On a computer, it still works, but switch your browser to mobile view (open DevTools and turn on the device toolbar) to see it as intended.
 
 | | Link |
 | :--- | :--- |
@@ -30,6 +41,85 @@ Koda is a completed UNT-sponsored capstone project built by **Team Bedrock (Team
 On a phone, open the web app and choose **Add to Home Screen** from the browser's Share or Menu button to install Koda like a native app.
 
 > The demo is hosted on Render's free tier, so the first request after a quiet period can take a little while to wake up.
+
+---
+
+## Screenshots
+
+<details>
+<summary><b>Click to view all screenshots</b></summary>
+
+### Onboarding
+<table>
+  <tr>
+    <td align="center"><img src="images/parent_registration.PNG" alt="Parent registration" width="160"></td>
+    <td align="center"><img src="images/avatar_selection.PNG" alt="Avatar selection" width="160"></td>
+    <td align="center"><img src="images/add_child.PNG" alt="Add a child" width="160"></td>
+    <td align="center"><img src="images/multi_child_header.PNG" alt="Switching between children" width="160"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Parent registration</sub></td>
+    <td align="center"><sub>Choosing an avatar</sub></td>
+    <td align="center"><sub>Adding a child</sub></td>
+    <td align="center"><sub>Switching children</sub></td>
+  </tr>
+</table>
+
+### Logging & Sync
+<table>
+  <tr>
+    <td align="center"><img src="images/log_activity.PNG" alt="Logging an activity" width="160"></td>
+    <td align="center"><img src="images/duplicate_entry_detection.PNG" alt="Duplicate entry detection" width="160"></td>
+    <td align="center"><img src="images/offline_logging.PNG" alt="Logging while offline" width="160"></td>
+    <td align="center"><img src="images/sync_complete.PNG" alt="Sync complete" width="160"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Logging a feeding</sub></td>
+    <td align="center"><sub>Duplicate detection</sub></td>
+    <td align="center"><sub>Offline logging</sub></td>
+    <td align="center"><sub>Sync complete</sub></td>
+  </tr>
+</table>
+
+### Dashboard & Reminders
+<table>
+  <tr>
+    <td align="center"><img src="images/dashboard_darkmode.PNG" alt="Dashboard in dark mode" width="160"></td>
+    <td align="center"><img src="images/scheduled_log_notification.PNG" alt="Scheduled reminder" width="160"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Dashboard in dark mode</sub></td>
+    <td align="center"><sub>Scheduled reminder</sub></td>
+  </tr>
+</table>
+
+### Analytics & Reports
+<table>
+  <tr>
+    <td align="center"><img src="images/analytics.PNG" alt="Analytics page" width="160"></td>
+    <td align="center"><img src="images/export_screen.PNG" alt="PDF export screen" width="160"></td>
+    <td align="center"><img src="images/sample_PDF.PNG" alt="Sample PDF report" width="160"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Analytics</sub></td>
+    <td align="center"><sub>PDF export</sub></td>
+    <td align="center"><sub>Sample report</sub></td>
+  </tr>
+</table>
+
+### Caregivers & Chat
+<table>
+  <tr>
+    <td align="center"><img src="images/caregiver_management.PNG" alt="Caregiver management" width="160"></td>
+    <td align="center"><img src="images/chat_room.PNG" alt="Caregiver chat" width="160"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Caregiver permissions</sub></td>
+    <td align="center"><sub>All Caregivers chat</sub></td>
+  </tr>
+</table>
+
+</details>
 
 ---
 
@@ -84,8 +174,8 @@ koda-babytracker/
 - **Caregiver permissions:** parents can turn chat, photos, voice messages, urgent messages, and logging on or off per caregiver, or remove access completely.
 - **All Caregivers chat:** one group chat for everyone caring for the child, plus private parent and caregiver threads with photo and voice messages.
 - **Urgent message alerts:** a message marked urgent shows a pop-up alert on any page, gets a pulsing red badge on the bell, sits at the top of the notification list, and is pinned in the chat until it's marked seen.
-- **Shared notes:** parents can leave notes about the child that caregivers are notified about.
-- **Dark mode:** a night theme for late feedings and bedtimes.
+- **Koda Passport (mood explanation):** tap the character to see why it's feeling the way it is, based on the child's recent care, and open the child's profile card with their birthday, age, weight, animal, allergies, and shared notes for caregivers.
+- **Dark mode accessibility interface:** a low-glare night theme for late feedings and bedtimes.
 
 ---
 
@@ -172,9 +262,9 @@ Koda gives every caregiver one shared, trustworthy record that works even withou
 | Name | Role | Contributions | Links |
 | :--- | :--- | :--- | :--- |
 | Jacinta Thomas | Project Lead | Documentation and project management, database setup and API integration, caregiver-to-parent linking, and multi-child profiles | [LinkedIn](https://www.linkedin.com/in/jacinta-t/) · [GitHub](https://github.com/jt0847) · [Email](mailto:jacinta@jojothomas.com) |
-| Abigail Endris | UI/UX Developer, QA Tester & Team Developer | Designed and implemented the app's UI/UX, including habitat backgrounds, animation code, 3D rendered avatars, and the dark mode accessibility interface | [LinkedIn](https://www.linkedin.com/in/abigail-endris/) · [GitHub](https://github.com/endrisabigail) · [Portfolio](https://endrisabigail.github.io/abbie) · [Email](mailto:endrisabigail@gmail.com) |
-| Michelle Saeed | Backend Developer | Activity logging, the history page, analysis charts for PDF export, in-app chat, and duplicate detection | [Email](mailto:michelleisaeed@gmail.com) |
-| Vanessa Zuniga | Backend Developer | Caregiver account registration, login, and caregiver permissions | [LinkedIn](https://www.linkedin.com/in/vanessa-zunigac/) · [GitHub](https://github.com/zunigacvanessa) · [Email](mailto:zunigacvanessa@gmail.com) |
+| Abigail Endris | UI/UX Developer | Designed and implemented the app's UI/UX, including coded and sculpted habitat backgrounds, animation code, 3D rendered avatars, and the dark mode accessibility interface, plus JWT authentication logic | [LinkedIn](https://www.linkedin.com/in/abigail-endris/) · [GitHub](https://github.com/endrisabigail) · [Portfolio](https://endrisabigail.github.io/abbie) · [Email](mailto:endrisabigail@gmail.com) |
+| Michelle Saeed | Backend Developer | Activity logging, the history page, analysis charts for PDF export, in-app chat, and duplicate detection | [GitHub](https://github.com/michelleis) · [Email](mailto:michelleisaeed@gmail.com) |
+| Vanessa Zuniga | Backend Developer | Caregiver account registration, login, and caregiver permissions, the parent and caregiver role system, and the account settings API | [LinkedIn](https://www.linkedin.com/in/vanessa-zunigac/) · [GitHub](https://github.com/zunigacvanessa) · [Email](mailto:zunigacvanessa@gmail.com) |
 | Maria Zuniga Vega | Backend Developer | Offline-sync logic, the activity logging schema, and the MongoDB database schema | [LinkedIn](https://www.linkedin.com/in/maria-zuniga-vega/) · [GitHub](https://github.com/MariaZunigaVega) · [Email](mailto:maria1291mm@gmail.com) |
 
 **Support:** kodababytracker@gmail.com
