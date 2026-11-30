@@ -8,7 +8,7 @@
 # Koda
 **Baby Tracker**
 
-An offline-first, mobile-friendly app that helps multiple caregivers track and coordinate an infant's daily care, with AI-driven routine insights and pediatrician-ready PDF reports.
+An offline-first, mobile-friendly app that helps multiple caregivers track and coordinate an infant's daily care, with AI-driven routine insights and HIPAA-ready PDF reports.
 
 Koda is a completed UNT-sponsored capstone project built by **Team Bedrock (Team 8)** from Spring 2025 to Fall 2026.
 
