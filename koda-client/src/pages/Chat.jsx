@@ -529,7 +529,7 @@ function Chat() {
 
     const contacts = inbox?.contacts || [];
     const activeContact = threadPartner ? contacts.find((person) => String(person.id) === String(threadPartner)) : null;
-    const groupName = inbox?.group?.name || (selectedChild ? `${selectedChild.name}'s family` : "family chat");
+    const groupName = "All Caregivers";
 
     const isUnread = (key, last) => {
         if (!last) return false;
@@ -596,11 +596,12 @@ function Chat() {
                             <ul className="chat-contact-list">
                                 {rows.map((row, index) => {
                                     const unread = isUnread(row.key, row.last);
+                                    const urgentUnread = unread && row.last?.urgent;
                                     return (
                                         <li key={row.key} style={{ animationDelay: `${index * 0.04}s` }}>
                                             <button
                                                 type="button"
-                                                className={`chat-contact ${unread ? "chat-contact--unread" : ""}`}
+                                                className={`chat-contact ${unread ? "chat-contact--unread" : ""} ${urgentUnread ? "chat-contact--urgent" : ""}`}
                                                 onClick={() => openThread(row.key)}
                                             >
                                                 {row.group ? <GroupAvatar /> : <PersonAvatar name={row.name} />}
@@ -612,7 +613,9 @@ function Chat() {
                                                     <span className="chat-contact__sub">{row.sub}</span>
                                                     <span className="chat-contact__preview">{previewOf(row.last, currentUserId, row.group)}</span>
                                                 </span>
-                                                {unread ? (
+                                                {urgentUnread ? (
+                                                    <span className="chat-contact__urgent-pill" aria-label="unread urgent message">urgent</span>
+                                                ) : unread ? (
                                                     <span className="chat-contact__dot" aria-label="unread" />
                                                 ) : (
                                                     <ChevronRight size={18} className="chat-contact__chevron" aria-hidden="true" />
@@ -656,7 +659,7 @@ function Chat() {
                 {latestUrgent && (
                     <div className="chat-pinned-urgent" role="alert">
                         <div>
-                            <strong>⚠ Urgent message</strong>
+                            <strong>⚠ Urgent from {latestUrgent.senderId?.username || "a caregiver"}</strong>
                             <p>
                                 {latestUrgent.kind === "text"
                                     ? latestUrgent.text

@@ -239,15 +239,26 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding: 10px 16px;
-    border-bottom: 1px solid #cf9a86;
-    background: #f8e8e0;
-    color: #693b2c;
+    margin: 0 0 10px;
+    padding: 11px 14px;
+    border: 2px solid #5a4635;
+    border-radius: 16px;
+    background: #fff3ea;
+    box-shadow: 3px 3px 0 #5a4635;
+    color: #4a3a26;
+    animation: chatUrgentIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.chat-pinned-urgent strong {
+    color: #b5452a;
+    font-family: "Baloo 2", "Nunito", sans-serif;
+    font-size: 15px;
 }
 
 .chat-pinned-urgent p {
     margin: 3px 0 0;
     font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 .chat-pinned-urgent-actions {
@@ -257,18 +268,80 @@
 }
 
 .chat-pinned-urgent-actions button {
-    border: 1px solid #b88876;
-    border-radius: 8px;
-    padding: 5px 7px;
-    background: #fffaf6;
-    color: #693b2c;
+    border: 2px solid #5a4635;
+    border-radius: 999px;
+    padding: 5px 12px;
+    background: #fffdf7;
+    box-shadow: 2px 2px 0 #5a4635;
+    color: #5a4635;
+    font-family: "Baloo 2", "Nunito", sans-serif;
+    font-weight: 800;
     cursor: pointer;
+}
+
+.chat-pinned-urgent-actions button:first-child {
+    background: #e8775a;
+    color: #fffdf7;
+}
+
+.chat-pinned-urgent-actions button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 #5a4635;
+}
+
+@keyframes chatUrgentIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 @media (max-width: 440px) {
     .chat-pinned-urgent {
         align-items: flex-start;
         flex-direction: column;
+    }
+}
+
+.chat-contact--urgent {
+    box-shadow: inset 0 0 0 1.5px rgba(214, 92, 61, 0.6);
+    background: rgba(232, 119, 90, 0.1);
+}
+
+.chat-contact--urgent .chat-contact__preview {
+    color: #b5452a;
+}
+
+.chat-contact__urgent-pill {
+    flex-shrink: 0;
+    padding: 2px 9px;
+    border: 2px solid #5a4635;
+    border-radius: 999px;
+    background: #e8775a;
+    color: #fffdf7;
+    font-family: "Baloo 2", "Nunito", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+html.koda-night .chat-pinned-urgent strong {
+    color: #ffd479;
+}
+
+html.koda-night .chat-contact--urgent .chat-contact__preview {
+    color: #ffc4a8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat-pinned-urgent {
+        animation: none;
     }
 }
 
