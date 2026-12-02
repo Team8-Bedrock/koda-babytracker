@@ -1,8 +1,12 @@
 # Koda: Baby Tracker – User Manual
+
+<img src="koda-client/public/assets/koda-logo.png" alt="Koda Logo" width="200">
+
 **Version:** 1.0  
 **App Build:** 2.1  
 **Team Name:** Team Bedrock (Team 8)  
-**Date:** 10/09/2026 
+**Date:** 12/1/2026 
+
 
 ---
 
